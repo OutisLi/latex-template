@@ -364,42 +364,24 @@
 }
 
 % Set up format of the title page (cover).
+% Simple academic paper style, inspired by Typst template.
 \renewcommand{\maketitle}{%
     \thss@int@pdfmark{\titlepagename}{titlepage}
-    % Make the title page centered.
     \begin{titlepage}\centering
-        % Emblem and inscription of the university, and type of thesis.
-        {%
-            \ifthss@opt@ugly%
-                \zihao{-0}\includegraphics[height = 1.9em]{cover/pkulogo}\hspace{0.3em}%
-                \raisebox{0.32em}{\includegraphics[height = 1.3em]{cover/pkuword}}\\[0.5em]
-            \else%
-                \zihao{1}\includegraphics[height = 2.4em]{cover/pkulogo}\hspace{0.4em}%
-                \raisebox{0.4em}{\includegraphics[height = 1.6em]{cover/pkuword}}\\[0.8em]
-            \fi%
-        }
-        \vfill
-        % Title of the thesis.
-        {%
-            \ifthss@opt@ugly\zihao{-1}\else\zihao{2}\fi%
-            \linespread{1.6}\selectfont{\label@ctitle}%
-            \thss@int@fillinblank{2}{0.64\textwidth}{\textbf{\@ctitle}}%
-        }
-        \vfill
-        % Information about the author.
-        {%
-            % Slightly adjust the line skip when using new font size.
-            \zihao{3}\linespread{1.75}\selectfont
-            \def\thss@tmp@len{0.56\textwidth}
-            \begin{tabular}{l@{\extracolsep{0.2em}}c}
-                {\bfseries\label@cauthor}        &
-                \thss@int@fillinblank{1}{\thss@tmp@len}{\fangsong\@cauthor}        \\
-            \end{tabular}%
-        }
-        \vfill
+        \vspace*{0.25\textheight}
+        % Chinese title.
+        {\fontsize{25pt}{30pt}\selectfont\bfseries\@ctitle}\par
+        \vspace{0.8em}
+        % English title.
+        {\fontsize{17pt}{20.4pt}\selectfont\@etitle}\par
+        \vspace{4em}
+        % Author.
+        {\fontsize{15pt}{18pt}\selectfont\@cauthor}\par
+        \vspace{0.5em}
         % Date.
-        {\ifthss@opt@ugly\zihao{3}\else\zihao{-2}\fi\@date}
-    \par\end{titlepage}%
+        {\fontsize{13pt}{15.6pt}\selectfont\@date}\par
+        \vspace*{0.3\textheight}
+    \end{titlepage}%
 }
 
 % Typeset the Chinese abstract.
